@@ -1,0 +1,26 @@
+table Dim_Internet
+	lineageTag: 0632e9ca-2b00-4163-b213-8c71247b9ef6
+
+	column InternetService
+		dataType: string
+		lineageTag: 5c392a21-c25f-43d1-b0bc-9f94f8c4c553
+		summarizeBy: none
+		sourceColumn: InternetService
+
+	column InternetKey
+		dataType: int64
+		lineageTag: c2ede960-cc40-42b9-832b-d9acd7ac79ec
+		summarizeBy: none
+		sourceColumn: InternetKey
+
+	partition Dim_Internet = m
+		mode: import
+		source =
+				let
+				    S = Table.Distinct(Table.SelectColumns(Stg_Telco, {"InternetService"})),
+				    Key = Table.AddIndexColumn(S, "InternetKey", 1, 1, Int64.Type)
+				in
+				    Key
+
+	annotation PBI_ResultType = Table
+

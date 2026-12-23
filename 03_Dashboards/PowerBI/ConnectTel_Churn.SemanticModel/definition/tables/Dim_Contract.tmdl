@@ -1,0 +1,27 @@
+table Dim_Contract
+	lineageTag: da0656b2-35be-42d6-8eb9-fe6a1f8e7fd4
+
+	column Contract
+		dataType: string
+		lineageTag: 56e0277e-f62a-48ad-8dc3-e19357110d5c
+		summarizeBy: none
+		sourceColumn: Contract
+
+	column ContractKey
+		dataType: int64
+		lineageTag: 187a4be3-5408-43a6-8295-c1f5f0f067ec
+		summarizeBy: none
+		sourceColumn: ContractKey
+
+	partition Dim_Contract = m
+		mode: import
+		source =
+				let
+				    S = Table.Distinct(Table.SelectColumns(Stg_Telco, {"Contract"})),
+				    Sorted = Table.Sort(S, {{"Contract", Order.Ascending}}),
+				    Key = Table.AddIndexColumn(Sorted, "ContractKey", 1, 1, Int64.Type)
+				in
+				    Key
+
+	annotation PBI_ResultType = Table
+

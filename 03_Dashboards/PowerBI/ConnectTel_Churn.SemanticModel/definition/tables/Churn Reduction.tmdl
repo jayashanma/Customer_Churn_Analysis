@@ -1,0 +1,18 @@
+table 'Churn Reduction'
+	lineageTag: 8d4406af-fa77-4125-94d0-0ac8afa8602e
+
+	measure 'Churn Reduction Value' = SELECTEDVALUE ( 'Churn Reduction'[Churn Reduction], 0.1 )
+		formatString: 0%
+		lineageTag: 2272c6e0-9e93-4e3b-a625-8f055baba21f
+
+	column 'Churn Reduction'
+		dataType: double
+		formatString: 0%
+		lineageTag: d7341d26-57fb-4cd7-aa10-46f0ede998a6
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Churn Reduction' = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 0.3, 0.01 )
+

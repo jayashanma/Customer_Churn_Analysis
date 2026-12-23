@@ -1,0 +1,12 @@
+relationship 908be031-18f8-42e0-ab78-ed368e3f864f
+	fromColumn: Fact_Customer.ContractKey
+	toColumn: Dim_Contract.ContractKey
+
+relationship bb7b2178-a38d-4650-87a4-d1b006358d10
+	fromColumn: Fact_Customer.PaymentKey
+	toColumn: Dim_Payment.PaymentKey
+
+relationship d2a86aa1-b00b-408d-87d7-2dfa19ecc2c4
+	fromColumn: Fact_Customer.InternetKey
+	toColumn: Dim_Internet.InternetKey
+

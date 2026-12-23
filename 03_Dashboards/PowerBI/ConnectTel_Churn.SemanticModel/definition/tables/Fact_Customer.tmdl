@@ -1,0 +1,247 @@
+table Fact_Customer
+	lineageTag: 45433d32-bacd-4f8c-9d0b-d863a5b62493
+
+	measure Customers = COUNTROWS ( Fact_Customer )
+		formatString: #,0
+		lineageTag: 74bd55ec-9558-45bd-8619-68350ef13069
+
+	measure 'Churned Customers' = CALCULATE ( COUNTROWS ( Fact_Customer ), Fact_Customer[Churn] = "Yes" )
+		formatString: #,0
+		lineageTag: d6cf6f39-f24f-4eea-b933-7d5c78999f2c
+
+	measure 'Churn Rate' = DIVIDE ( [Churned Customers], [Customers] )
+		formatString: 0.0%
+		lineageTag: 565f31bc-2be6-4bd1-9455-0c6c60b7ef08
+
+	measure 'Monthly Revenue at Risk' = CALCULATE ( SUM ( Fact_Customer[MonthlyCharges] ), Fact_Customer[Churn] = "Yes" )
+		formatString: #,0
+		lineageTag: 112192c8-6110-4bbc-830a-1da81907017e
+
+	measure 'Total Monthly Revenue' = SUM ( Fact_Customer[MonthlyCharges] )
+		formatString: #,0
+		lineageTag: e752c5ae-0006-42aa-ae81-62be84e26096
+
+	measure 'Revenue at Risk %' = DIVIDE ( [Monthly Revenue at Risk], [Total Monthly Revenue] )
+		formatString: 0.0%
+		lineageTag: a60fc0f6-b82c-47b2-a391-02f67fa13bb6
+
+	measure 'Share of Churned Revenue' = DIVIDE ( [Monthly Revenue at Risk], CALCULATE ( [Monthly Revenue at Risk], ALLSELECTED () ) )
+		formatString: 0.0%
+		lineageTag: 4a9a8a87-8a13-4002-a712-706120ac8c29
+
+	measure 'Annual Revenue at Risk' = [Monthly Revenue at Risk] * 12
+		formatString: #,0
+		lineageTag: 4b553cb3-b690-4d7d-a9f8-18e7ee526124
+
+	measure 'Churn Rate (Internet)' = CALCULATE ( [Churn Rate], Dim_Internet[InternetService] <> "No" )
+		formatString: 0.0%
+		lineageTag: 899f28ed-29de-48cc-8cbe-2529db7047b3
+
+	measure 'Customers (Internet)' = CALCULATE ( [Customers], Dim_Internet[InternetService] <> "No" )
+		formatString: #,0
+		lineageTag: 81d67335-61f5-4522-b4a4-8c0986eaba8f
+
+	measure 'MTM Fibre Customers' = CALCULATE ( [Customers], REMOVEFILTERS (), Dim_Contract[Contract] = "Month-to-month", Dim_Internet[InternetService] = "Fiber optic" )
+		formatString: #,0
+		lineageTag: ebcc9817-923d-4164-8c40-8c9d6e4c91ba
+
+	measure 'MTM Fibre Churn Rate Now' = CALCULATE ( [Churn Rate], REMOVEFILTERS (), Dim_Contract[Contract] = "Month-to-month", Dim_Internet[InternetService] = "Fiber optic" )
+		formatString: 0.0%
+		lineageTag: 5954320f-9044-4324-863e-adfe5c603295
+
+	measure 'MTM Fibre Avg Charge' = CALCULATE ( AVERAGE ( Fact_Customer[MonthlyCharges] ), REMOVEFILTERS (), Dim_Contract[Contract] = "Month-to-month", Dim_Internet[InternetService] = "Fiber optic" )
+		formatString: #,0.00
+		lineageTag: b700446f-89c4-4360-801d-7cb785791679
+
+	measure 'Scenario Churn Rate' = MAX ( 0, [MTM Fibre Churn Rate Now] - [Churn Reduction Value] )
+		formatString: 0.0%
+		lineageTag: 00c7bdb3-0ffe-48ad-9330-8dabaf4a0ae6
+
+	measure 'Scenario Customers Kept' = [MTM Fibre Customers] * [Churn Reduction Value]
+		formatString: #,0
+		lineageTag: 86940eb1-d8a3-441a-b5ac-e8d500be8568
+
+	measure 'Scenario Monthly Revenue Kept' = [Scenario Customers Kept] * [MTM Fibre Avg Charge]
+		formatString: #,0
+		lineageTag: f077de18-5ca3-47e9-beec-450553b8ce0d
+
+	measure 'Scenario Annual Revenue Kept' = [Scenario Monthly Revenue Kept] * 12
+		formatString: #,0
+		lineageTag: fda7f544-8b20-45b9-9827-334a74b932b0
+
+	measure 'Rev at Risk MTM Fibre' = CALCULATE ( [Monthly Revenue at Risk], REMOVEFILTERS (), Dim_Contract[Contract] = "Month-to-month", Dim_Internet[InternetService] = "Fiber optic" )
+		formatString: #,0
+		lineageTag: 7fe6c7c5-4d3d-4b70-b34d-a6a2330b7f7c
+
+	measure 'Rev at Risk E-check' = CALCULATE ( [Monthly Revenue at Risk], REMOVEFILTERS (), Dim_Payment[PaymentMethod] = "Electronic check" )
+		formatString: #,0
+		lineageTag: ff36e919-9746-47a6-aef2-c599d91f2d05
+
+	measure 'Rev at Risk New MTM' = CALCULATE ( [Monthly Revenue at Risk], REMOVEFILTERS (), Dim_Contract[Contract] = "Month-to-month", Fact_Customer[tenure] <= 12 )
+		formatString: #,0
+		lineageTag: 909dc078-feee-413a-a9c9-01373fc18034
+
+	column customerID
+		dataType: string
+		lineageTag: a0354d02-1620-4ca0-a96b-abb886168d47
+		summarizeBy: none
+		sourceColumn: customerID
+
+	column ContractKey
+		dataType: int64
+		lineageTag: 29bf5ea5-99ef-4bc4-9351-6fcc1386b6c1
+		summarizeBy: none
+		sourceColumn: ContractKey
+
+	column PaymentKey
+		dataType: int64
+		lineageTag: 69a666ac-e28c-412c-ad63-b2da2aa4bbaf
+		summarizeBy: none
+		sourceColumn: PaymentKey
+
+	column InternetKey
+		dataType: int64
+		lineageTag: 7f409e82-a745-4ea5-ba6f-59a6af8a0479
+		summarizeBy: none
+		sourceColumn: InternetKey
+
+	column TenureBand
+		dataType: string
+		lineageTag: ed728037-cef1-40f9-969d-fd1c9eb8f7f9
+		summarizeBy: none
+		sourceColumn: TenureBand
+		sortByColumn: TenureBandSort
+
+	column TenureBandSort
+		dataType: int64
+		lineageTag: 6f1c2f0e-5a7e-4b52-9d3a-2c1d8e4a7b90
+		summarizeBy: none
+		sourceColumn: TenureBandSort
+
+	column gender
+		dataType: string
+		lineageTag: 708ffa37-9097-4c3a-9bb6-77091e82c217
+		summarizeBy: none
+		sourceColumn: gender
+
+	column SeniorCitizen
+		dataType: string
+		lineageTag: 5fe2b540-d6b8-4de0-8d0c-dbba60f7f6b4
+		summarizeBy: none
+		sourceColumn: SeniorCitizen
+
+	column Partner
+		dataType: string
+		lineageTag: 76065a54-4296-4067-a491-a5b42a1a45f4
+		summarizeBy: none
+		sourceColumn: Partner
+
+	column Dependents
+		dataType: string
+		lineageTag: 09133c86-b195-4b4e-a5c0-5faf23be71e2
+		summarizeBy: none
+		sourceColumn: Dependents
+
+	column tenure
+		dataType: int64
+		lineageTag: afcb9f8b-1999-4be8-ad1a-4cf895e81d24
+		summarizeBy: none
+		sourceColumn: tenure
+
+	column PhoneService
+		dataType: string
+		lineageTag: 134b25ec-6b9c-4d87-9469-e3e1ace4d514
+		summarizeBy: none
+		sourceColumn: PhoneService
+
+	column MultipleLines
+		dataType: string
+		lineageTag: 2d71d6b6-bc80-4d6c-a6b1-1593fd747c40
+		summarizeBy: none
+		sourceColumn: MultipleLines
+
+	column OnlineSecurity
+		dataType: string
+		lineageTag: 905dc589-0858-47f7-a905-6cbc46ff043c
+		summarizeBy: none
+		sourceColumn: OnlineSecurity
+
+	column OnlineBackup
+		dataType: string
+		lineageTag: 86178e95-cb97-4646-abb1-7738e009d825
+		summarizeBy: none
+		sourceColumn: OnlineBackup
+
+	column DeviceProtection
+		dataType: string
+		lineageTag: 47c3e47f-aafc-47d7-8d86-ff256b2d47c0
+		summarizeBy: none
+		sourceColumn: DeviceProtection
+
+	column TechSupport
+		dataType: string
+		lineageTag: d03e35ed-3bdd-43b7-9a08-7bbb747dcdc5
+		summarizeBy: none
+		sourceColumn: TechSupport
+
+	column StreamingTV
+		dataType: string
+		lineageTag: 3468eda4-100d-469b-b30f-1ccfb9fd70ae
+		summarizeBy: none
+		sourceColumn: StreamingTV
+
+	column StreamingMovies
+		dataType: string
+		lineageTag: 8a9534e4-2e95-4b75-8e7e-4f97ff01a2f8
+		summarizeBy: none
+		sourceColumn: StreamingMovies
+
+	column PaperlessBilling
+		dataType: string
+		lineageTag: 9c0611e4-d67c-4c6d-990b-ea7759218c35
+		summarizeBy: none
+		sourceColumn: PaperlessBilling
+
+	column MonthlyCharges
+		dataType: double
+		lineageTag: 62060c3e-1083-4360-a915-866df778a392
+		summarizeBy: none
+		sourceColumn: MonthlyCharges
+
+	column TotalCharges
+		dataType: double
+		lineageTag: 339617eb-9e3b-46b1-9b31-1bd25fd240e2
+		summarizeBy: none
+		sourceColumn: TotalCharges
+
+	column Churn
+		dataType: string
+		lineageTag: a85e7879-71f0-401e-ab79-d36859cebd42
+		summarizeBy: none
+		sourceColumn: Churn
+
+	column 'Value Tier' = IF ( Fact_Customer[MonthlyCharges] < 40, "Low", IF ( Fact_Customer[MonthlyCharges] < 80, "Medium", "High" ) )
+		dataType: string
+		lineageTag: 0e2d01ca-c08d-4511-8102-1e59396025ec
+		summarizeBy: none
+		sortByColumn: 'Value Tier Sort'
+
+	column 'Value Tier Sort' = IF ( Fact_Customer[MonthlyCharges] < 40, 1, IF ( Fact_Customer[MonthlyCharges] < 80, 2, 3 ) )
+		dataType: int64
+		lineageTag: c5d80183-4a72-41b8-8b72-a13f564b0a27
+		summarizeBy: none
+
+	partition Fact_Customer = m
+		mode: import
+		source =
+				let
+				    M1 = Table.NestedJoin(Stg_Telco, {"Contract"}, Dim_Contract, {"Contract"}, "c", JoinKind.LeftOuter),
+				    E1 = Table.ExpandTableColumn(M1, "c", {"ContractKey"}),
+				    M2 = Table.NestedJoin(E1, {"PaymentMethod"}, Dim_Payment, {"PaymentMethod"}, "p", JoinKind.LeftOuter),
+				    E2 = Table.ExpandTableColumn(M2, "p", {"PaymentKey"}),
+				    M3 = Table.NestedJoin(E2, {"InternetService"}, Dim_Internet, {"InternetService"}, "i", JoinKind.LeftOuter),
+				    E3 = Table.ExpandTableColumn(M3, "i", {"InternetKey"}),
+				    Drop = Table.RemoveColumns(E3, {"Contract","PaymentMethod","InternetService"})
+				in
+				    Drop
+

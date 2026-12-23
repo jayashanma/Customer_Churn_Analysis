@@ -1,0 +1,33 @@
+table Dim_Payment
+	lineageTag: cfbbe50d-3957-498f-94dc-acdea73d084c
+
+	column PaymentMethod
+		dataType: string
+		lineageTag: bf8407e9-3629-485f-bb09-c4ded3fb35aa
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+	column PaymentKey
+		dataType: int64
+		lineageTag: 99462254-aa81-4e8b-a062-8b6cc9b28cf4
+		summarizeBy: none
+		sourceColumn: PaymentKey
+
+	column PaymentType
+		dataType: string
+		lineageTag: 82fcb276-6618-4351-8e21-129185b7b506
+		summarizeBy: none
+		sourceColumn: PaymentType
+
+	partition Dim_Payment = m
+		mode: import
+		source =
+				let
+				    S = Table.Distinct(Table.SelectColumns(Stg_Telco, {"PaymentMethod"})),
+				    Key = Table.AddIndexColumn(S, "PaymentKey", 1, 1, Int64.Type),
+				    Typ = Table.AddColumn(Key, "PaymentType", each if Text.Contains([PaymentMethod], "automatic") then "Automatic" else "Manual", type text)
+				in
+				    Typ
+
+	annotation PBI_ResultType = Table
+

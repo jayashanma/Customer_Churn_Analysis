@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ConnectTel_Churn"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d96b2c70-44de-4089-9bf3-73fd518808ab"
+  }
+}

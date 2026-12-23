@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU06",
+      "reportVersionAtImport": {
+        "visual": "1.8.91",
+        "report": "2.0.91",
+        "page": "1.3.91"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "ConnectTel_Theme.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.91",
+        "report": "2.0.91",
+        "page": "1.3.91"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "ConnectTel_Theme.json",
+          "path": "ConnectTel_Theme.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "preview10459886904372839.webp",
+          "path": "preview10459886904372839.webp",
+          "type": "Image"
+        },
+        {
+          "name": "preview4334687980422418.webp",
+          "path": "preview4334687980422418.webp",
+          "type": "Image"
+        },
+        {
+          "name": "preview6101232928312491.webp",
+          "path": "preview6101232928312491.webp",
+          "type": "Image"
+        },
+        {
+          "name": "preview692857695813719.webp",
+          "path": "preview692857695813719.webp",
+          "type": "Image"
+        },
+        {
+          "name": "preview8096010246290494.webp",
+          "path": "preview8096010246290494.webp",
+          "type": "Image"
+        },
+        {
+          "name": "preview9904322795993433.webp",
+          "path": "preview9904322795993433.webp",
+          "type": "Image"
+        },
+        {
+          "name": "rail_action3666771095643947.png",
+          "path": "rail_action3666771095643947.png",
+          "type": "Image"
+        },
+        {
+          "name": "rail_detail13706870803696125.png",
+          "path": "rail_detail13706870803696125.png",
+          "type": "Image"
+        },
+        {
+          "name": "rail_drivers5985713693788274.png",
+          "path": "rail_drivers5985713693788274.png",
+          "type": "Image"
+        },
+        {
+          "name": "rail_overview5044407439636732.png",
+          "path": "rail_overview5044407439636732.png",
+          "type": "Image"
+        },
+        {
+          "name": "rail_scenario34136426229720396.png",
+          "path": "rail_scenario34136426229720396.png",
+          "type": "Image"
+        },
+        {
+          "name": "rail_services43220125809277055.png",
+          "path": "rail_services43220125809277055.png",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU06",
+          "path": "BaseThemes/CY24SU06.json",
+          "type": "BaseTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useEnhancedTooltips": false
+  },
+  "linguisticSchemaSyncVersion": 2
+}
